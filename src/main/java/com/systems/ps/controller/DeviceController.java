@@ -1,63 +1,65 @@
 package com.systems.ps.controller;
 
+import com.systems.ps.abstracts.DeviceServise;
+import com.systems.ps.dto.DeviceCreate;
+import com.systems.ps.dto.DeviceUpdate;
 import com.systems.ps.entities.Device;
+import com.systems.ps.shared.GlobalResponse;
+import jakarta.validation.Valid;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.ArrayList;
-import java.util.Optional;
+import java.util.List;
 import java.util.UUID;
 
 @RestController
 @RequestMapping("/api/v1/device")
 public class DeviceController {
 
-    ArrayList<Device> devices = new ArrayList<>();
+
+    @Autowired
+    private DeviceServise deviceServise;
 
     @GetMapping
-    public ArrayList<Device> getAllDevices(){
-        return devices;
+    public ResponseEntity<GlobalResponse<List<Device>>> getAllDevices() {
+        var devices = deviceServise.getAllDevices();
+        return new ResponseEntity<>(new GlobalResponse<>(devices), HttpStatus.OK);
     }
 
     @GetMapping("/{deviceId}")
-    public Optional<Device> getOneDevices(@PathVariable UUID deviceId){
-        Optional<Device> device = devices.stream()
-                .filter(dev->dev.getDeviceId().equals(deviceId)).findFirst();
-        return device;
+    public ResponseEntity<GlobalResponse<Device>> getOneDevice(
+            @PathVariable @Valid UUID deviceId) {
+        Device device = deviceServise.getOneDevice(deviceId);
+
+        return new ResponseEntity<>(new GlobalResponse<>(device), HttpStatus.OK);
     }
 
     @PostMapping
-    public Device CreateDevice(@RequestBody Device device){
-        device.setDeviceId(UUID.randomUUID());
-        devices.add(device);
-        return device;
+    public ResponseEntity<GlobalResponse<Device>> CreateDevice(
+            @RequestBody @Valid DeviceCreate device) {
+        Device createdDevice = deviceServise.CreateDevice(device);
+        return new ResponseEntity<>(new GlobalResponse<>(createdDevice), HttpStatus.CREATED);
     }
 
     @PutMapping("/{deviceId}")
-    public Optional<Device> UpdateDevice(@RequestBody Device device, @PathVariable UUID deviceId){
-        Optional<Device> devUpdate = devices.stream()
-                .filter(dev-> dev.getDeviceId().equals(deviceId)).findFirst();
-
-        if(devUpdate.isPresent()){
-            devUpdate.get().setName(device.getName());
-            devUpdate.get().setStatus(device.getStatus());
-            devUpdate.get().setHourPrice(device.getHourPrice());
-            devUpdate.get().setType(device.getType());
-        }
-        return devUpdate;
+    public ResponseEntity<GlobalResponse<Device>> UpdateDevice(
+            @RequestBody @Valid DeviceUpdate device,
+            @PathVariable @Valid UUID deviceId) {
+        Device devUpdate = deviceServise.UpdateDevice(device, deviceId);
+        return new ResponseEntity<>(new GlobalResponse<>(devUpdate), HttpStatus.OK);
     }
 
     @DeleteMapping("/{deviceId}")
-    public String DeleteDevice(@PathVariable UUID deviceId){
-        Optional<Device> devDelete = devices.stream()
-                .filter(dev-> dev.getDeviceId().equals(deviceId)).findFirst();
+    public ResponseEntity<GlobalResponse<String>> DeleteDevice(@PathVariable @Valid UUID deviceId) {
+        String text = deviceServise.DeleteDevice(deviceId);
 
-        if(devDelete.isPresent()){
-            devices.remove(devDelete.get());
-            return "device is deleted";
+        if (text.isEmpty()) {
+            return new ResponseEntity<>(HttpStatus.NOT_FOUND);
         }
-        return "";
+        return new ResponseEntity<>(new GlobalResponse<>("device is deleted"), HttpStatus.OK);
+
+
     }
-
-
-
 }
