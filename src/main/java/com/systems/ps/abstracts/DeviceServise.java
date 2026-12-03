@@ -1,8 +1,8 @@
 package com.systems.ps.abstracts;
 
 
-import com.systems.ps.dto.DeviceCreate;
-import com.systems.ps.dto.DeviceUpdate;
+import com.systems.ps.dto.device.DeviceCreate;
+import com.systems.ps.dto.device.DeviceUpdate;
 import com.systems.ps.entities.Device;
 
 import java.util.List;

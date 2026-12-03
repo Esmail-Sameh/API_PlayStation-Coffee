@@ -1,4 +1,4 @@
-package com.systems.ps.shared;
+package com.systems.ps.shared.error;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;

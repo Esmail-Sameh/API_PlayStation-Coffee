@@ -3,10 +3,10 @@ package com.systems.ps.servise;
 import com.systems.ps.enums.DeviceStatus;
 import com.systems.ps.repositpories.DeviceRepo;
 import com.systems.ps.abstracts.DeviceServise;
-import com.systems.ps.dto.DeviceCreate;
-import com.systems.ps.dto.DeviceUpdate;
+import com.systems.ps.dto.device.DeviceCreate;
+import com.systems.ps.dto.device.DeviceUpdate;
 import com.systems.ps.entities.Device;
-import com.systems.ps.shared.CustomResponseException;
+import com.systems.ps.shared.error.CustomResponseException;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 

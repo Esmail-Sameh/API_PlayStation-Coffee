@@ -1,11 +1,11 @@
 package com.systems.ps.servise;
 
 import com.systems.ps.abstracts.ProductServise;
-import com.systems.ps.dto.ProductCreate;
-import com.systems.ps.dto.ProductUpdate;
+import com.systems.ps.dto.product.ProductCreate;
+import com.systems.ps.dto.product.ProductUpdate;
 import com.systems.ps.entities.Drink;
 import com.systems.ps.repositpories.ProductRepo;
-import com.systems.ps.shared.CustomResponseException;
+import com.systems.ps.shared.error.CustomResponseException;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 

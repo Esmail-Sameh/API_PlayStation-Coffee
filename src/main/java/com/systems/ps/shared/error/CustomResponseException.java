@@ -1,4 +1,4 @@
-package com.systems.ps.shared;
+package com.systems.ps.shared.error;
 
 import lombok.Getter;
 import lombok.Setter;
@@ -26,11 +26,6 @@ public class CustomResponseException extends RuntimeException {
     public static CustomResponseException BadCredentials() {
         return new CustomResponseException(401, "Bad Credential");
     }
-
-
-
-
-
 
 
 }

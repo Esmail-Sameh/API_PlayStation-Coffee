@@ -1,10 +1,10 @@
 package com.systems.ps.controller;
 
 import com.systems.ps.abstracts.DeviceServise;
-import com.systems.ps.dto.DeviceCreate;
-import com.systems.ps.dto.DeviceUpdate;
+import com.systems.ps.dto.device.DeviceCreate;
+import com.systems.ps.dto.device.DeviceUpdate;
 import com.systems.ps.entities.Device;
-import com.systems.ps.shared.GlobalResponse;
+import com.systems.ps.shared.error.GlobalResponse;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;

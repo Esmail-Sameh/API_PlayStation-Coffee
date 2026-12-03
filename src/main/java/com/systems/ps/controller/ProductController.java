@@ -1,10 +1,10 @@
 package com.systems.ps.controller;
 
 import com.systems.ps.abstracts.ProductServise;
-import com.systems.ps.dto.ProductCreate;
-import com.systems.ps.dto.ProductUpdate;
+import com.systems.ps.dto.product.ProductCreate;
+import com.systems.ps.dto.product.ProductUpdate;
 import com.systems.ps.entities.Drink;
-import com.systems.ps.shared.GlobalResponse;
+import com.systems.ps.shared.error.GlobalResponse;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;

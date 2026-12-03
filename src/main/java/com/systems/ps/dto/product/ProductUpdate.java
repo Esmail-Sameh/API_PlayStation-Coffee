@@ -1,4 +1,4 @@
-package com.systems.ps.dto;
+package com.systems.ps.dto.product;
 
 import jakarta.persistence.Column;
 import jakarta.validation.constraints.NotNull;

@@ -1,6 +1,7 @@
-package com.systems.ps.shared;
+package com.systems.ps.shared.error;
 
 import lombok.Getter;
+
 import java.util.List;
 
 @Getter
